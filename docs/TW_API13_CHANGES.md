@@ -2,7 +2,7 @@
 
 ## Lineage
 
-- Upstream: <https://github.com/UnknownX7/ARealmRecorded> (remote `origin`, default branch `master`).
+- Upstream: <https://github.com/UnknownX7/ARealmRecorded> (remote `upstream`, default branch `master`). The fork is remote `origin`.
 - Base: `24636e093cbac0ad8b68e9f674143dc0ce8468a5` ("Fix solution", 2025-08-10, tag `v1.0.1.5`), the last API 13 revision. The project uses `Dalamud.NET.Sdk/13.0.0` and `Version` `1.0.1.5`. Until 2026-11-27 the branch sat one commit earlier, at `04820b0` ("Update for 7.3 (#40)"); `24636e0` adds only `AppendPlatformToOutputPath=false` to `ARealmRecorded.csproj` and drops the `Any CPU` configurations from `ARealmRecorded.sln`.
 - Evidence: the next upstream commit moving `Dalamud.NET.Sdk` is `c7a6ca8ff524840d4abd6a6ac2d5306cdbdab92e` ("Initial 7.4 update + search functions for replay selector (#42)", 2025-12-19), first parent `24636e0`. It moves the SDK from `13.0.0` to `14.0.1` and the target framework to `net10.0-windows7.0`. `master` now targets `Dalamud.NET.Sdk/15.0.0`.
 - Submodule: `Hypostasis` pinned at `8cd758e77253311500a98950b2a567eee9673346`, unmodified.
