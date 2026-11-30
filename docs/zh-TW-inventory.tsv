@@ -103,17 +103,17 @@ dc1f7eae7c	ReplayListUI.cs	213	preserve	-	 «{0}»
 efde7bc250	ReplayListUI.cs	218	preserve	-	 {0}			
 4da65c109f	ReplayListUI.cs	222	translate	P1	Length: {0:hh':'mm':'ss}		長度：{0:hh':'mm':'ss}	
 9fa1ca4234	ReplayListUI.cs	225	translate	P1	Number of Pulls: {0}		嘗試次數：{0}	
-97dda18f0c	ReplayListUI.cs	226	translate	P1	Longest Pull: {0:hh':'mm':'ss}		最長單次嘗試：{0:hh':'mm':'ss}	
+97dda18f0c	ReplayListUI.cs	226	translate	P1	Longest Pull: {0:hh':'mm':'ss}	!pull=開怪#glossary	最長單次嘗試：{0:hh':'mm':'ss}	
 8ab7d12794	ReplayListUI.cs	239	translate	P1	Copy to slot #{0}		複製到欄位 #{0}	
 d86b7ca655	ReplayListUI.cs	245	translate	P1	Delete		刪除	
 f9bacfde48	ReplayListUI.cs	262	internal-id	-				
 9b1d629b39	ReplayListUI.cs	280	internal-id	-	PluginSettings			
 1dabf12925	ReplayListUI.cs	284	translate	P1	Enable Recording Icon		啟用記錄圖示	
-2fa4c19e62	ReplayListUI.cs	285	translate	P1	Enables the game's recording icon next to the world / time information (Server info bar).	!the Game=遊戲開始#Action:8961:0;!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0;Server Info=基本情報#Addon:7680:0	在 World／時間資訊（基本情報列）旁啟用遊戲的記錄圖示。	
+2fa4c19e62	ReplayListUI.cs	285	translate	P1	Enables the game's recording icon next to the world / time information (Server info bar).	!the Game=遊戲開始#Action:8961:0;!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0;Server Info=基本情報#Addon:7680:0;server info bar=基本情報列#glossary	在 World／時間資訊（基本情報列）旁啟用遊戲的記錄圖示。	
 c8dfd70fd3	ReplayListUI.cs	287	translate	P1	Max Replays		回顧記錄上限	glossary: replay=回顧記錄
-6a325f8437	ReplayListUI.cs	288	translate	P1	Max number of replays to keep in the autorenamed folder.		在 autorenamed 資料夾中保留的回顧記錄數量上限。	glossary: replay=回顧記錄
+6a325f8437	ReplayListUI.cs	288	translate	P1	Max number of replays to keep in the autorenamed folder.	folder=資料夾#glossary	在 autorenamed 資料夾中保留的回顧記錄數量上限。	glossary: replay=回顧記錄
 1228b0dcbf	ReplayListUI.cs	290	translate	P1	Max Deleted Replays		已刪除回顧記錄上限	glossary: replay=回顧記錄
-bcd9fa3eb3	ReplayListUI.cs	291	translate	P1	Max number of replays to keep in the deleted folder.		在 deleted 資料夾中保留的回顧記錄數量上限。	glossary: replay=回顧記錄
+bcd9fa3eb3	ReplayListUI.cs	291	translate	P1	Max number of replays to keep in the deleted folder.	folder=資料夾#glossary	在 deleted 資料夾中保留的回顧記錄數量上限。	glossary: replay=回顧記錄
 d68030a816	ReplayManager.cs	16	preserve	-	41 FF C7 48 39 43 38			AsmPatch signature
 8eb0d1af8f	ReplayManager.cs	17	preserve	-	0F 87 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 33 F6			AsmPatch signature
 9011323b0c	ReplayManager.cs	18	preserve	-	0F 83 ?? ?? ?? ?? 41 0F B7 46 02 4D 8D 46 0C			AsmPatch signature
