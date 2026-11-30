@@ -81,7 +81,7 @@ b062c0c180	PlaybackControlsUI.cs	246	preserve	-	%.2fx			numeric speed format
 828ca843df	PlaybackControlsUI.cs	259	translate	P2	Opcode: {0:X}		操作碼：{0:X}	
 92bcd85c02	PlaybackControlsUI.cs	260	translate	P2	Data Length: {0}		資料長度：{0}	
 d6c61639c1	PlaybackControlsUI.cs	261	translate	P2	Time: {0}		時間：{0}	
-a83f5b0597	PlaybackControlsUI.cs	262	translate	P2	Object ID: {0:X}	Object=對象#Addon:1216:0;ID=編號#Addon:1897:0	對象編號：{0:X}	
+a83f5b0597	PlaybackControlsUI.cs	262	translate	P2	Object ID: {0:X}	!Object=對象#Addon:1216:0;!ID=編號#Addon:1897:0	物件 ID：{0:X}	
 06b3c0de2b	ReplayListUI.cs	27	parser	-	(.+)[ _]\\d{4}\\.			
 733d4c8d37	ReplayListUI.cs	36	preserve	-	ContentsReplaySetting			
 5657038cda	ReplayListUI.cs	51	internal-id	-				

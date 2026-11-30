@@ -30,7 +30,7 @@
   "Max number of replays to keep in the deleted folder.": "在 deleted 資料夾中保留的回顧記錄數量上限。",
   "Name": "名稱",
   "Number of Pulls: {0}": "嘗試次數：{0}",
-  "Object ID: {0:X}": "對象編號：{0:X}",
+  "Object ID: {0:X}": "物件 ID：{0:X}",
   "Offset: {0:X}": "偏移量：{0:X}",
   "Opcode: {0:X}": "操作碼：{0:X}",
   "Party:": "小隊：",
