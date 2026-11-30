@@ -99,12 +99,12 @@ public static unsafe class PlaybackControlsUI
         //ImGui.SameLine();
         if (ImGuiEx.FontButton(FontAwesomeIcon.Users.ToIconString(), UiBuilder.IconFont))
             Framework.Instance()->GetUIModule()->EnterGPose();
-        ImGuiEx.SetItemTooltip("Enters group pose.");
+        ImGuiEx.SetItemTooltip(Loc.T("Enters group pose."));
 
         ImGui.SameLine();
         if (ImGuiEx.FontButton(FontAwesomeIcon.Video.ToIconString(), UiBuilder.IconFont))
             Framework.Instance()->GetUIModule()->EnterIdleCam(0, DalamudApi.TargetManager.FocusTarget is { } focus ? focus.GameObjectId : 0xE0000000);
-        ImGuiEx.SetItemTooltip("Enters idle camera on the current focus target.");
+        ImGuiEx.SetItemTooltip(Loc.T("Enters idle camera on the current focus target."));
 
         ImGui.SameLine();
         var v = Game.IsWaymarkVisible;
@@ -114,7 +114,7 @@ public static unsafe class PlaybackControlsUI
             ARealmRecorded.Config.EnableWaymarks ^= true;
             ARealmRecorded.Config.Save();
         }
-        ImGuiEx.SetItemTooltip(v ? "Hide waymarks." : "Show waymarks.");
+        ImGuiEx.SetItemTooltip(v ? Loc.T("Hide waymarks.") : Loc.T("Show waymarks."));
 
         using (ImGuiEx.FontBlock.Begin(UiBuilder.IconFont))
         {
@@ -145,7 +145,7 @@ public static unsafe class PlaybackControlsUI
 
             using (ImGuiEx.StyleColorBlock.Begin(ImGuiCol.Button, ImGui.GetColorU32(ImGuiCol.TabActive)))
             {
-                if (ImGui.Button("UNSTUCK") && segment != null)
+                if (ImGui.Button(Loc.T("UNSTUCK")) && segment != null)
                     Common.ContentsReplayModule->overallDataOffset += segment->Length;
             }
         }
@@ -161,7 +161,7 @@ public static unsafe class PlaybackControlsUI
                 ARealmRecorded.Config.Save();
             }
         }
-        ImGuiEx.SetItemTooltip("Hides the menu under certain circumstances.");
+        ImGuiEx.SetItemTooltip(Loc.T("Hides the menu under certain circumstances."));
 
         const int restartDelayMS = 12_000;
         var sliderWidth = ImGui.GetContentRegionAvail().X;
@@ -224,26 +224,26 @@ public static unsafe class PlaybackControlsUI
     {
         var save = false;
 
-        if (ImGui.Checkbox("Hide Own Name (Requires Replay Restart)", ref ARealmRecorded.Config.EnableHideOwnName))
+        if (ImGui.Checkbox(Loc.T("Hide Own Name (Requires Replay Restart)"), ref ARealmRecorded.Config.EnableHideOwnName))
         {
             Game.replaceLocalPlayerNamePatch.Toggle();
             save = true;
         }
 
-        save |= ImGui.Checkbox("Enable Quick Chapter Load", ref ARealmRecorded.Config.EnableQuickLoad);
+        save |= ImGui.Checkbox(Loc.T("Enable Quick Chapter Load"), ref ARealmRecorded.Config.EnableQuickLoad);
 
-        save |= ImGui.Checkbox("Enable Right Click to Jump to Time", ref ARealmRecorded.Config.EnableJumpToTime);
+        save |= ImGui.Checkbox(Loc.T("Enable Right Click to Jump to Time"), ref ARealmRecorded.Config.EnableJumpToTime);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Doing this WILL result in playback not appearing correctly!");
+            ImGui.SetTooltip(Loc.T("Doing this WILL result in playback not appearing correctly!"));
         ImGui.SameLine();
         using (ImGuiEx.FontBlock.Begin(UiBuilder.IconFont))
             ImGui.TextColored(new Vector4(1, 1, 0, 1), FontAwesomeIcon.ExclamationTriangle.ToIconString());
 
-        save |= ImGui.SliderFloat("Loading Speed", ref ARealmRecorded.Config.MaxSeekDelta, 100, 2000, "%.f%%");
+        save |= ImGui.SliderFloat(Loc.T("Loading Speed"), ref ARealmRecorded.Config.MaxSeekDelta, 100, 2000, "%.f%%");
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Can cause issues with some fights that contain arena changes.");
+            ImGui.SetTooltip(Loc.T("Can cause issues with some fights that contain arena changes."));
 
-        save |= ImGui.SliderFloat("Speed Preset", ref ARealmRecorded.Config.CustomSpeedPreset, 0.05f, 60, "%.2fx", ImGuiSliderFlags.AlwaysClamp);
+        save |= ImGui.SliderFloat(Loc.T("Speed Preset"), ref ARealmRecorded.Config.CustomSpeedPreset, 0.05f, 60, "%.2fx", ImGuiSliderFlags.AlwaysClamp);
 
         if (save)
             ARealmRecorded.Config.Save();
@@ -255,10 +255,10 @@ public static unsafe class PlaybackControlsUI
         var segment = Game.GetReplayDataSegmentDetour(Common.ContentsReplayModule);
         if (segment == null) return;
 
-        ImGui.TextUnformatted($"Offset: {Common.ContentsReplayModule->overallDataOffset + sizeof(FFXIVReplay.Header) + sizeof(FFXIVReplay.ChapterArray):X}");
-        ImGui.TextUnformatted($"Opcode: {segment->opcode:X}");
-        ImGui.TextUnformatted($"Data Length: {segment->dataLength}");
-        ImGui.TextUnformatted($"Time: {segment->ms / 1000f}");
-        ImGui.TextUnformatted($"Object ID: {segment->objectID:X}");
+        ImGui.TextUnformatted(Loc.F("Offset: {0:X}", Common.ContentsReplayModule->overallDataOffset + sizeof(FFXIVReplay.Header) + sizeof(FFXIVReplay.ChapterArray)));
+        ImGui.TextUnformatted(Loc.F("Opcode: {0:X}", segment->opcode));
+        ImGui.TextUnformatted(Loc.F("Data Length: {0}", segment->dataLength));
+        ImGui.TextUnformatted(Loc.F("Time: {0}", segment->ms / 1000f));
+        ImGui.TextUnformatted(Loc.F("Object ID: {0:X}", segment->objectID));
     }
 }

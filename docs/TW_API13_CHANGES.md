@@ -11,7 +11,7 @@
 
 ## Changes
 
-None. The branch is the upstream base unchanged.
+- Traditional Chinese (Taiwan) interface localization: added `Loc.cs`, embedded `Localization/zh-TW.json` (42 catalog entries) in `ARealmRecorded.csproj`, recorded the string audit in `docs/zh-TW-inventory.tsv`, and wrapped player-facing UI, tooltip, settings, and error strings in `ARealmRecorded.cs`, `Game.cs`, `PlaybackControlsUI.cs`, `ReplayListUI.cs`, and `ReplayManager.cs` with `Loc.T`/`Loc.F` (active only when Dalamud's `UiLanguage == "tw"`, falling back to English otherwise). Hard-coded the two manifest fields the catalog cannot reach: `Punchline` and `Description` in `ARealmRecorded.json`.
 
 ## Build and package
 
@@ -41,7 +41,9 @@ Upstream has no CI workflow (`.github/` holds only `FUNDING.yml`), so `ARealmRec
 
 Confirmed in game: none.
 
-Pending: plugin load and duty-recorder behavior in the Taiwan client.
+Pending:
+- Plugin load and duty-recorder behavior in the Taiwan client.
+- With Dalamud language set to `tw`, open Duty Recorder and verify the expanded replay list (columns, tooltips, context menu, settings) and playback controls overlay (tooltips, settings) display in Traditional Chinese; then switch Dalamud to English and verify the interface reverts to English.
 
 ## Rebase policy
 

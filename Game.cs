@@ -334,7 +334,7 @@ public static unsafe class Game
         }
         catch (Exception e)
         {
-            DalamudApi.PrintError($"Failed to rename replay\n{e}");
+            DalamudApi.PrintError(Loc.F("Failed to rename replay\n{0}", e));
         }
     }
 
@@ -371,7 +371,7 @@ public static unsafe class Game
         }
         catch (Exception e)
         {
-            DalamudApi.PrintError($"Failed to rename replay\n{e}");
+            DalamudApi.PrintError(Loc.F("Failed to rename replay\n{0}", e));
         }
     }
 
@@ -403,7 +403,7 @@ public static unsafe class Game
         }
         catch (Exception e)
         {
-            DalamudApi.PrintError($"Failed to delete replay\n{e}");
+            DalamudApi.PrintError(Loc.F("Failed to delete replay\n{0}", e));
         }
     }
 
@@ -458,7 +458,7 @@ public static unsafe class Game
                 catch { }
             }
 
-            DalamudApi.PrintError($"Failed to archive replays\n{e}");
+            DalamudApi.PrintError(Loc.F("Failed to archive replays\n{0}", e));
         }
 
         GetReplayList();
@@ -497,7 +497,7 @@ public static unsafe class Game
         }
         catch (Exception e)
         {
-            DalamudApi.PrintError($"Failed to copy replay to slot {slot + 1}\n{e}");
+            DalamudApi.PrintError(Loc.F("Failed to copy replay to slot {0}\n{1}", slot + 1, e));
         }
     }
 

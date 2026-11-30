@@ -6,4 +6,8 @@
         <AppendPlatformToOutputPath>false</AppendPlatformToOutputPath>
     </PropertyGroup>
 
+    <ItemGroup>
+        <EmbeddedResource Include="Localization\zh-TW.json" />
+    </ItemGroup>
+
 </Project>

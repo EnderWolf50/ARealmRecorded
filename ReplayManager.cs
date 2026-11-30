@@ -172,7 +172,7 @@ public static unsafe class ReplayManager
         if (Common.ContentsReplayModule->InPlayback)
         {
             Common.ContentsReplayModule->playbackControls |= 8; // Pause
-            DalamudApi.PrintError("Plugin was unloaded, playback will be broken if the plugin or replay is not reloaded.");
+            DalamudApi.PrintError(Loc.T("Plugin was unloaded, playback will be broken if the plugin or replay is not reloaded."));
         }
 
         Marshal.FreeHGlobal((nint)loadedReplay);

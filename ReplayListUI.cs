@@ -59,7 +59,7 @@ public static unsafe class ReplayListUI
             }
 
             ImGui.SetNextWindowSize(ImGuiHelpers.ScaledVector2(500, 350));
-            ImGui.Begin("Replay List", ref displayDetachedReplayList, ImGuiWindowFlags.NoResize | ImGuiWindowFlags.AlwaysAutoResize);
+            ImGui.Begin(Loc.T("Replay List"), ref displayDetachedReplayList, ImGuiWindowFlags.NoResize | ImGuiWindowFlags.AlwaysAutoResize);
         }
 
         ImGuiEx.AddDonationHeader();
@@ -86,7 +86,7 @@ public static unsafe class ReplayListUI
                 needSort = true;
             }
         }
-        ImGuiEx.SetItemTooltip("Archive saved unplayable replays.");
+        ImGuiEx.SetItemTooltip(Loc.T("Archive saved unplayable replays."));
 
         using (ImGuiEx.FontBlock.Begin(UiBuilder.IconFont))
         {
@@ -104,14 +104,14 @@ public static unsafe class ReplayListUI
         {
             using (ImGuiEx.StyleColorBlock.Begin(ImGuiCol.Button, ImGui.GetColorU32(ImGuiCol.TabActive)))
             {
-                if (DalamudApi.GameConfig.UiConfig.TryGetBool(nameof(UiConfigOption.ContentsReplayEnable), out var b) && !b && ImGui.Button("RECORDING IS CURRENTLY DISABLED, CLICK HERE TO ENABLE"))
+                if (DalamudApi.GameConfig.UiConfig.TryGetBool(nameof(UiConfigOption.ContentsReplayEnable), out var b) && !b && ImGui.Button(Loc.T("RECORDING IS CURRENTLY DISABLED, CLICK HERE TO ENABLE")))
                     DalamudApi.GameConfig.UiConfig.Set(nameof(UiConfigOption.ContentsReplayEnable), true);
             }
         }
         else
         {
             // TODO: Look into why this doesn't work (and block it for unplayable replays)
-            if (ImGui.Button("Load Replay"))
+            if (ImGui.Button(Loc.T("Load Replay")))
             {
                 ReplayManager.LoadReplay(Game.LastSelectedReplay);
                 Common.ContentsReplayModule->SetChapter(0);
@@ -131,8 +131,8 @@ public static unsafe class ReplayListUI
         if (!ImGui.BeginTable("ReplaysTable", 2, ImGuiTableFlags.Sortable | ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.BordersOuter | ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.ScrollY)) return;
 
         ImGui.TableSetupScrollFreeze(0, 1);
-        ImGui.TableSetupColumn("Date", ImGuiTableColumnFlags.PreferSortDescending);
-        ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn(Loc.T("Date"), ImGuiTableColumnFlags.PreferSortDescending);
+        ImGui.TableSetupColumn(Loc.T("Name"), ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableHeadersRow();
 
         var sortspecs = ImGui.TableGetSortSpecs();
@@ -193,7 +193,7 @@ public static unsafe class ReplayListUI
 
                     using (ImGuiEx.StyleVarBlock.Begin(ImGuiStyleVar.ItemSpacing, Vector2.Zero))
                     {
-                        ImGui.TextUnformatted($"Duty: {header.ContentFinderCondition.Name.ToDalamudString()}");
+                        ImGui.TextUnformatted(Loc.F("Duty: {0}", header.ContentFinderCondition.Name.ToDalamudString()));
                         if ((header.info & 4) != 0)
                         {
                             ImGui.SameLine();
@@ -204,7 +204,7 @@ public static unsafe class ReplayListUI
                         }
 
                         var foundPlayer = false;
-                        ImGui.TextUnformatted("Party:");
+                        ImGui.TextUnformatted(Loc.T("Party:"));
                         foreach (var row in header.ClassJobs.OrderBy(row => row.UIPriority))
                         {
                             ImGui.SameLine();
@@ -219,11 +219,11 @@ public static unsafe class ReplayListUI
                             }
                         }
 
-                        ImGui.TextUnformatted($"Length: {new TimeSpan(0, 0, 0, 0, (int)header.displayedMS):hh':'mm':'ss}");
+                        ImGui.TextUnformatted(Loc.F("Length: {0:hh':'mm':'ss}", new TimeSpan(0, 0, 0, 0, (int)header.displayedMS)));
                         if (pulls > 1)
                         {
-                            ImGui.TextUnformatted($"Number of Pulls: {pulls}");
-                            ImGui.TextUnformatted($"Longest Pull: {longestPull:hh':'mm':'ss}");
+                            ImGui.TextUnformatted(Loc.F("Number of Pulls: {0}", pulls));
+                            ImGui.TextUnformatted(Loc.F("Longest Pull: {0:hh':'mm':'ss}", longestPull));
                         }
                     }
 
@@ -236,13 +236,13 @@ public static unsafe class ReplayListUI
                     {
                         for (byte j = 0; j < 3; j++)
                         {
-                            if (!ImGui.Selectable($"Copy to slot #{j + 1}")) continue;
+                            if (!ImGui.Selectable(Loc.F("Copy to slot #{0}", j + 1))) continue;
                             Game.CopyReplayIntoSlot(agent, file, header, j);
                             needSort = true;
                         }
                     }
 
-                    if (ImGui.Selectable("Delete"))
+                    if (ImGui.Selectable(Loc.T("Delete")))
                     {
                         Game.DeleteReplay(file);
                         needSort = true;
@@ -281,14 +281,14 @@ public static unsafe class ReplayListUI
 
         var save = false;
 
-        save |= ImGui.Checkbox("Enable Recording Icon", ref ARealmRecorded.Config.EnableRecordingIcon);
-        ImGuiEx.SetItemTooltip("Enables the game's recording icon next to the world / time information (Server info bar).");
+        save |= ImGui.Checkbox(Loc.T("Enable Recording Icon"), ref ARealmRecorded.Config.EnableRecordingIcon);
+        ImGuiEx.SetItemTooltip(Loc.T("Enables the game's recording icon next to the world / time information (Server info bar)."));
 
-        save |= ImGui.InputInt("Max Replays", ref ARealmRecorded.Config.MaxAutoRenamedReplays);
-        ImGuiEx.SetItemTooltip("Max number of replays to keep in the autorenamed folder.");
+        save |= ImGui.InputInt(Loc.T("Max Replays"), ref ARealmRecorded.Config.MaxAutoRenamedReplays);
+        ImGuiEx.SetItemTooltip(Loc.T("Max number of replays to keep in the autorenamed folder."));
 
-        save |= ImGui.InputInt("Max Deleted Replays", ref ARealmRecorded.Config.MaxDeletedReplays);
-        ImGuiEx.SetItemTooltip("Max number of replays to keep in the deleted folder.");
+        save |= ImGui.InputInt(Loc.T("Max Deleted Replays"), ref ARealmRecorded.Config.MaxDeletedReplays);
+        ImGuiEx.SetItemTooltip(Loc.T("Max number of replays to keep in the deleted folder."));
 
         if (save)
             ARealmRecorded.Config.Save();

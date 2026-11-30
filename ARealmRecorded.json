@@ -1,8 +1,8 @@
 ﻿{
   "Author": "UnknownX",
   "Name": "A Realm Recorded",
-  "Punchline": "Allows you to use the duty recorder",
-  "Description": "Adds additional features to the duty recorder and automatically starts it in most instances.",
+  "Punchline": "讓你使用任務回顧",
+  "Description": "為任務回顧新增額外功能，並在大多數副本中自動啟動。",
   "IconUrl": "https://raw.githubusercontent.com/goatcorp/PluginDistD17/main/stable/ARealmRecorded/images/icon.png",
   "ImageUrls": [
     ""
